@@ -8,14 +8,10 @@ import {
   Post,
   UnauthorizedException,
 } from '@nestjs/common';
-import type { User } from '../users/user.entity.js';
-import {
-  type SignIn,
-  type SignUp,
-  signInSchema,
-  signUpSchema,
-} from './auth.schemas.js';
+import type { User } from '../users/user.table.js';
 import { CredentialsService } from './credentials.service.js';
+import { type SignIn, signInSchema } from './dto/sign-in.dto.js';
+import { type SignUp, signUpSchema } from './dto/sign-up.dto.js';
 
 @Controller('auth')
 export class AuthController {

@@ -6,7 +6,7 @@ import {
 import { Injectable } from '@nestjs/common';
 import { and, eq, lt } from 'drizzle-orm';
 import { DatabaseService } from '../../infra/database/database.service.js';
-import { sessions } from './session.entity.js';
+import { sessions } from './session.table.js';
 
 type SessionRow = typeof sessions.$inferSelect;
 
@@ -19,7 +19,7 @@ const toRecord = ({ mfa, metadata, ...row }: SessionRow): SessionRecord => ({
 
 /** `@nestjs/authentication` sessions in Postgres, so every instance shares them. */
 @Injectable()
-export class DrizzleSessionStore implements SessionStore {
+export class SessionRepository implements SessionStore {
   constructor(
     private readonly database: DatabaseService,
     storage: AuthenticationStorage,

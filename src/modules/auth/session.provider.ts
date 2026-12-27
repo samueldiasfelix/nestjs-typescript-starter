@@ -4,8 +4,8 @@ import {
   type SessionRecord,
 } from '@nestjs/authentication';
 import { Injectable } from '@nestjs/common';
-import type { User } from '../users/user.entity.js';
 import { UserService } from '../users/user.service.js';
+import type { User } from '../users/user.table.js';
 
 declare module '@nestjs/authentication' {
   interface AuthenticationTypes {
@@ -15,7 +15,7 @@ declare module '@nestjs/authentication' {
 
 /** Signs requests in from the session cookie (`__Host-sid`). */
 @Injectable()
-export class SessionAuth extends SessionCookieProvider<User> {
+export class SessionProvider extends SessionCookieProvider<User> {
   constructor(
     private readonly users: UserService,
     registry: AuthenticationRegistry,

@@ -18,7 +18,11 @@ export const envSchema = z
       .string()
       .default('')
       .transform((value) =>
-        value === '' ? false : value === 'true' ? true : value,
+        value === '' || value === 'false'
+          ? false
+          : value === 'true'
+            ? true
+            : value,
       ),
     // Comma-separated browser origins allowed to call the API (CORS) and to send
     // state-changing requests (CSRF). Empty: same-origin only.

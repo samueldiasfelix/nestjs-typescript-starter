@@ -1,7 +1,7 @@
 import { PasswordHasher } from '@nestjs/authentication';
 import { ConflictException, Injectable } from '@nestjs/common';
-import type { User } from '../users/user.entity.js';
 import { UserService } from '../users/user.service.js';
+import type { User } from '../users/user.table.js';
 
 /** Email and password accounts. */
 @Injectable()

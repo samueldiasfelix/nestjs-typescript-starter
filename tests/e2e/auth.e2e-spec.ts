@@ -3,7 +3,7 @@ import { authenticationStoreContract } from '@nestjs/authentication/testing';
 import { NestNodeApplication, NodeAdapter } from '@nestjs/platform-node';
 import { Test } from '@nestjs/testing';
 import { AppModule } from '../../src/app.module.js';
-import { DrizzleSessionStore } from '../../src/modules/auth/drizzle-session.store.js';
+import { DrizzleSessionStore } from '../../src/modules/auth/session.repository.js';
 
 // Needs a running Postgres: `docker compose up -d`.
 describe('Authentication (e2e)', () => {

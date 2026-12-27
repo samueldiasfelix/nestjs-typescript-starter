@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
 import { DatabaseService } from '../../infra/database/database.service.js';
-import { type User, users } from './user.entity.js';
+import { type User, users } from './user.table.js';
 
 const userColumns = {
   id: users.id,

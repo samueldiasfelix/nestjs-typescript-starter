@@ -6,8 +6,8 @@ import { Env } from '../../config/env.schema.js';
 import { UserModule } from '../users/user.module.js';
 import { AuthController } from './auth.controller.js';
 import { CredentialsService } from './credentials.service.js';
-import { DrizzleSessionStore } from './drizzle-session.store.js';
-import { SessionAuth } from './session.auth.js';
+import { SessionProvider } from './session.provider.js';
+import { SessionRepository } from './session.repository.js';
 
 /**
  * Sign-in with a session cookie, and policies. Both guards are global: every
@@ -32,6 +32,6 @@ import { SessionAuth } from './session.auth.js';
     UserModule,
   ],
   controllers: [AuthController],
-  providers: [DrizzleSessionStore, SessionAuth, CredentialsService],
+  providers: [SessionRepository, SessionProvider, CredentialsService],
 })
 export class AuthModule {}
