@@ -6,7 +6,7 @@ import {
   seconds,
   ThrottlerModule,
 } from '@nestjs/throttler';
-import { Env } from '../../config/env.schema.js';
+import { Env } from '#/config/env.schema.js';
 import { RedisThrottlerStorage } from './redis-throttler.storage.js';
 
 @Module({
