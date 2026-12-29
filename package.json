@@ -6,9 +6,12 @@
   "private": true,
   "license": "UNLICENSED",
   "type": "module",
-  "#/*": {
-    "types": "./src/*",
-    "default": "./dist/*"
+  "packageManager": "bun@1.5.0",
+  "imports": {
+    "#/*": {
+      "types": "./src/*",
+      "default": "./dist/*"
+    }
   },
   "scripts": {
     "build": "nest build",
@@ -20,6 +23,11 @@
     "check": "biome check --write src tests",
     "format": "biome format --write src tests",
     "lint": "biome lint src tests",
+    "typecheck": "tsc --noEmit",
+    "docker:up": "docker compose up -d --wait",
+    "docker:stop": "docker compose stop",
+    "docker:logs": "docker compose logs -f",
+    "docker:psql": "docker compose exec postgres psql -U app -d app",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:studio": "drizzle-kit studio",
